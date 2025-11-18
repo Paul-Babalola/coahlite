@@ -264,11 +264,12 @@ onUnmounted(() => {
 /* Hero Section */
 .hero {
   position: relative;
-  min-height: 100vh;
+  min-height: 110vh;
   /* background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%); */
   overflow: hidden;
   font-family: "Roobert", -apple-system, BlinkMacSystemFont, "Segoe UI",
     sans-serif;
+  padding-top: 180px;
 }
 
 /* Hero Screens */
@@ -284,6 +285,14 @@ onUnmounted(() => {
   transform: translateX(0);
   transition: opacity 0.5s ease;
   z-index: 1;
+}
+
+.hero-screen.screen-1 {
+  min-height: 120vh;
+}
+
+.hero-screen.screen-2 {
+  min-height: 110vh;
 }
 
 .hero-screen.transitioning {
@@ -727,8 +736,8 @@ onUnmounted(() => {
   }
 
   .phone-frame {
-    width: 180px;
-    height: 320px;
+    width: 220px;
+    height: 380px;
   }
 
   .bike-image {
@@ -761,8 +770,8 @@ onUnmounted(() => {
   }
 
   .phone-frame {
-    width: 160px;
-    height: 280px;
+    width: 200px;
+    height: 350px;
   }
 }
 </style>

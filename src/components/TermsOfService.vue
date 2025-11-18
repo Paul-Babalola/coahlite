@@ -399,9 +399,14 @@ import AppFooter from "./AppFooter.vue";
 }
 
 @media (max-width: 768px) {
+  .legal-page {
+    padding-top: 6rem;
+  }
+  
   .container {
     margin: 0 20px;
     padding: 40px 20px;
+    margin-top: 20px;
   }
 
   .page-title {

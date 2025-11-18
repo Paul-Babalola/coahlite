@@ -247,7 +247,7 @@ Best regards!`;
 }
 
 .column-title {
-  font-size: 1.25rem;
+  font-size: clamp(1.1rem, 2.5vw, 1.25rem);
   font-weight: 600;
   color: #495057;
   margin-bottom: 1.5rem;
@@ -320,6 +320,8 @@ Best regards!`;
   font-family: "Roobert", -apple-system, BlinkMacSystemFont, "Segoe UI",
     sans-serif;
   font-size: 0.95rem;
+  min-height: 44px;
+  touch-action: manipulation;
 }
 
 .contact-btn:hover {
@@ -378,8 +380,8 @@ Best regards!`;
 }
 
 .social-link {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   background: white;
   border-radius: 50%;
   display: flex;
@@ -388,6 +390,7 @@ Best regards!`;
   text-decoration: none;
   transition: all 0.3s ease;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  touch-action: manipulation;
 }
 
 .social-link:hover {
@@ -407,6 +410,13 @@ Best regards!`;
 }
 
 /* Responsive Design */
+@media (max-width: 1200px) {
+  .footer-content {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem;
+  }
+}
+
 @media (max-width: 1024px) {
   .footer-content {
     grid-template-columns: repeat(2, 1fr);
@@ -419,13 +429,13 @@ Best regards!`;
     padding: 3rem 0 1.5rem;
   }
 
+  .container {
+    padding: 0 20px;
+  }
+
   .footer-content {
     grid-template-columns: 1fr;
     gap: 2.5rem;
-  }
-
-  .newsletter-form {
-    max-width: 300px;
   }
 
   .social-links {

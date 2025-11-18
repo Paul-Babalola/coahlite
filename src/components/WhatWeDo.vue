@@ -117,7 +117,7 @@ onMounted(() => {
 }
 
 .section-title {
-  font-size: 2.5rem;
+  font-size: clamp(2rem, 4vw, 2.5rem);
   font-weight: 700;
   text-align: center;
   margin-bottom: 4rem;
@@ -127,7 +127,7 @@ onMounted(() => {
 /* Main Content Layout */
 .main-content {
   display: grid;
-  grid-template-columns: 400px 1fr;
+  grid-template-columns: minmax(300px, 400px) 1fr;
   gap: 4rem;
   align-items: start;
 }
@@ -161,6 +161,7 @@ onMounted(() => {
   padding: 1.5rem 2rem;
   background: rgba(248, 249, 250, 0.5);
   transition: all 0.3s ease;
+  min-height: 44px;
 }
 
 .accordion-item.active .accordion-header {
@@ -214,16 +215,15 @@ onMounted(() => {
 }
 
 .art-image {
-  width: 400px;
-  height: 400px;
+  width: min(400px, 90vw);
+  height: min(400px, 90vw);
   background-image: url("/src/assets/coahliteart.png");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
   border-radius: 16px;
-  /* box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15); */
   transition: all 0.3s ease;
-  transform: translateX(-10vw);
+  transform: translateX(-50px);
   opacity: 0;
   animation-fill-mode: forwards;
 }
@@ -239,7 +239,7 @@ onMounted(() => {
 
 @keyframes slideInFromLeft {
   0% {
-    transform: translateX(-100vw);
+    transform: translateX(-100px);
     opacity: 0;
   }
   100% {
@@ -249,6 +249,18 @@ onMounted(() => {
 }
 
 /* Responsive Design */
+@media (max-width: 1200px) {
+  .main-content {
+    grid-template-columns: minmax(280px, 350px) 1fr;
+    gap: 3rem;
+  }
+  
+  .art-image {
+    width: min(350px, 85vw);
+    height: min(350px, 85vw);
+  }
+}
+
 @media (max-width: 1024px) {
   .main-content {
     grid-template-columns: 1fr;
@@ -257,6 +269,11 @@ onMounted(() => {
 
   .coahliteart-section {
     justify-content: center;
+  }
+  
+  .art-image {
+    width: min(380px, 90vw);
+    height: min(380px, 90vw);
   }
 }
 

@@ -219,7 +219,7 @@ const flipCard = (index) => {
 }
 
 .section-title {
-  font-size: 2.5rem;
+  font-size: clamp(2rem, 4vw, 2.5rem);
   font-weight: 700;
   color: #1a1a1a;
   margin-bottom: 1rem;
@@ -327,7 +327,7 @@ const flipCard = (index) => {
 }
 
 .vm-title {
-  font-size: 2rem;
+  font-size: clamp(1.5rem, 3vw, 2rem);
   font-weight: 700;
   color: #1a1a1a;
   margin-bottom: 1rem;
@@ -346,7 +346,7 @@ const flipCard = (index) => {
 }
 
 .vm-description {
-  font-size: 1.1rem;
+  font-size: clamp(1rem, 2vw, 1.1rem);
   line-height: 1.7;
   color: #555;
   font-weight: 400;
@@ -367,9 +367,10 @@ const flipCard = (index) => {
 .flip-card {
   background: transparent;
   width: 100%;
-  height: 280px;
+  min-height: 280px;
   perspective: 1000px;
   cursor: pointer;
+  touch-action: manipulation;
 }
 
 .flip-card-inner {
@@ -506,7 +507,7 @@ const flipCard = (index) => {
   }
 
   .flip-card {
-    height: 260px;
+    min-height: 260px;
   }
 }
 
@@ -553,7 +554,7 @@ const flipCard = (index) => {
   }
 
   .flip-card {
-    height: 240px;
+    min-height: 240px;
   }
 
   .flip-card-front,

@@ -247,7 +247,7 @@ onUnmounted(() => {
 }
 
 .section-title {
-  font-size: 2.5rem;
+  font-size: clamp(2rem, 4vw, 2.5rem);
   font-weight: 700;
   text-align: center;
   margin-bottom: 4rem;
@@ -268,8 +268,8 @@ onUnmounted(() => {
   z-index: 10;
   background: rgba(255, 255, 255, 0.9);
   border: none;
-  width: 30px;
-  height: 30px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -278,6 +278,7 @@ onUnmounted(() => {
   transition: all 0.3s ease;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
   backdrop-filter: blur(10px);
+  touch-action: manipulation;
 }
 
 .nav-btn:hover {
@@ -315,7 +316,7 @@ onUnmounted(() => {
   position: relative;
   flex-shrink: 0;
   width: calc(25% - 15px);
-  height: 480px;
+  min-height: 480px;
   border-radius: 16px;
   overflow: hidden;
   cursor: pointer;
@@ -404,7 +405,7 @@ onUnmounted(() => {
 }
 
 .service-title {
-  font-size: 1.4rem;
+  font-size: clamp(1.2rem, 2.5vw, 1.4rem);
   font-weight: 700;
   margin-bottom: 1rem;
   color: white;
@@ -498,6 +499,22 @@ onUnmounted(() => {
 @media (max-width: 1200px) {
   .service-card {
     width: calc(33.333% - 14px);
+    min-height: 450px;
+  }
+  
+  .services-grid {
+    gap: 18px;
+  }
+}
+
+@media (max-width: 900px) {
+  .service-card {
+    width: calc(50% - 12px);
+    min-height: 420px;
+  }
+  
+  .services-grid {
+    gap: 16px;
   }
 }
 
@@ -510,24 +527,19 @@ onUnmounted(() => {
     padding: 0 20px;
   }
 
-  .section-title {
-    font-size: 2rem;
-    margin-bottom: 3rem;
-  }
-
   .service-card {
-    width: calc(50% - 10px);
-    height: 400px;
+    width: calc(60% - 10px);
+    min-height: 400px;
   }
 
   .nav-btn {
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
   }
 
   .nav-btn svg {
-    width: 16px;
-    height: 16px;
+    width: 20px;
+    height: 20px;
   }
 
   .prev-btn {
@@ -541,21 +553,19 @@ onUnmounted(() => {
 
 @media (max-width: 480px) {
   .service-card {
-    width: 100%;
-    height: 350px;
+    width: 85%;
+    min-height: 350px;
+    margin: 0 auto;
   }
 
   .services-grid {
     gap: 15px;
+    justify-content: center;
   }
 
   .card-content,
   .service-overlay {
     padding: 1.5rem;
-  }
-
-  .service-title {
-    font-size: 1.2rem;
   }
 
   .service-description {
